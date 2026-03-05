@@ -1,0 +1,45 @@
+[project]
+name = "llm-tutorial"
+version = "0.1.0"
+description = "Hands-on labs for deploying and benchmarking LLMs in production"
+requires-python = ">=3.10"
+
+dependencies = [
+    "openai>=1.0",
+    "huggingface-hub>=0.23",
+    "aiohttp>=3.9",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+serving = [
+    "vllm>=0.4",
+    "autoawq>=0.2",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "prometheus-client>=0.20",
+]
+dev = [
+    "ruff",
+    "mypy",
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

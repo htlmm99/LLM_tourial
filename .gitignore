@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+
+# uv
+.python-version
+
+# Models — thường vài GB, không commit
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# vLLM / HuggingFace cache
+.cache/
+huggingface/
+
+# Benchmark outputs
+*.json
+*.csv
+results/
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
